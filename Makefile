@@ -9,14 +9,14 @@ COVER_MIN  ?= 80
 LINE_LIMIT ?= 500
 
 # Pinned tool versions: must match the CI workflow and _shared/references/versions.md
-GOLANGCI_VERSION    ?= v2.14.0
-GOVULNCHECK_VERSION ?= v1.7.0
+GOLANGCI_VERSION    ?= v2.16.0
+GOVULNCHECK_VERSION ?= v1.11.0
 GITLEAKS_VERSION    ?= v8.30.1
 
 # ==================================================================================== #
 # PHONY DECLARATIONS (in alphabetical order)
 # ==================================================================================== #
-.PHONY: audit checklen ci cover fulltest help release test test-s3 tidy tools
+.PHONY: audit checklen ci cover fulltest help release test test-s3 tidy tools tools-update
 
 # ==================================================================================== #
 # STANDARD TARGETS (in alphabetical order)
@@ -96,3 +96,7 @@ tools:
 	@go install golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION)
 	@go install github.com/zricethezav/gitleaks/v8@$(GITLEAKS_VERSION)
 	@echo "Tools installed in $(shell go env GOBIN || go env GOPATH)/bin"
+
+## tools-update: bump pinned tool versions to their latest release (CHECK=1 only reports)
+tools-update:
+	@./scripts/tools-update.sh
